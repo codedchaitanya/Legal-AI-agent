@@ -13,7 +13,7 @@ install-dev:
 	uv pip install -r requirements.txt pytest pytest-asyncio pytest-mock
 
 test:
-	source .venv/bin/activate && pytest tests/unit/ -v
+	source .venv/bin/activate && pytest tests/illa tests/unit/ -v
 
 test-all:
 	source .venv/bin/activate && pytest tests/ -v

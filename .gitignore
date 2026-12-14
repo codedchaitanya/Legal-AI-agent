@@ -30,3 +30,9 @@ data/legal_db/
 
 # Docker volumes
 docker/volumes/
+
+# ILLA pipeline outputs
+data/cache/
+data/corpus/
+data/bench/*_draft.jsonl
+results/

@@ -1,4 +1,5 @@
-"""
+"""LEGACY: Colab wrapper for the retired 12-domain adapters; kept for reference.
+
 Colab-optimised training wrapper.
 
 INSTRUCTIONS:

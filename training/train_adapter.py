@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """
+LEGACY: QLoRA trainer from the 12-domain design. It is kept until the new
+"Indian litigation" + task-adapter trainer replaces it; the per-domain configs
+and data it expected have been removed.
+
 QLoRA adapter training script for Indian legal domain adapters.
 
 Trains a single LoRA adapter on top of Qwen2.5-7B-Instruct using domain-specific
@@ -172,9 +176,9 @@ def train(config: dict, output_dir: str | None = None, resume_from: str | None =
     if not train_file or not Path(train_file).exists():
         raise FileNotFoundError(
             f"Training data not found: {train_file}\n"
-            f"Run the data pipeline first:\n"
-            f"  1. python training/data_prep/kanoon_scraper.py --domain {adapter_name}\n"
-            f"  2. python training/data_prep/format_qa_pairs.py --input data/raw/{adapter_name}_judgments.jsonl --domain {adapter_name} --output {train_file}"
+            f"The old Indian Kanoon training data has been retired. Build new data with the\n"
+            f"pipelines in illa/ (scripts/fetch_judgments.py), then check it with\n"
+            f"scripts/check_contamination.py before training."
         )
 
     train_ds, eval_ds = load_dataset(train_file, eval_file, max_samples)
